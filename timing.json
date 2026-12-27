@@ -1,0 +1,15 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "stress": {
+    "total": 8784,
+    "below": 4744,
+    "oblique": 943,
+    "outside": 2,
+    "fragile": 158,
+    "covered": 2937
+  },
+  "elapsedMs": 85.25331,
+  "peakMiB": 50.375,
+  "rejected": 76
+}

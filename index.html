@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nodusprint · Wall sundial</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand row">
+          <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+            <rect width="38" height="38" rx="10" fill="#ffbc68" />
+            <path d="M7 28H31M19 10V28L30 20M19 28L7 16" stroke="#102e3c" stroke-width="2" fill="none" />
+            <circle cx="19" cy="10" r="4" fill="#102e3c" />
+          </svg>
+          Nodusprint
+        </div>
+        <div class="row">
+          <a href="#guide" data-z="制作指南">Build guide</a><button id="lang">简体中文</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro row">
+        <div>
+          <h1 data-z="设计垂直墙面日晷">Design a wall sundial</h1>
+          <p data-z="固定针长和板面大小，寻找全年可用整点最多的安装位置。">
+            Find a pin position that keeps the most hourly shadows inside a fixed panel.
+          </p>
+        </div>
+        <div>
+          <label for="example" data-z="示例地点">Site preset</label
+          ><select id="example">
+            <option value="melbourne" data-z="墨尔本 · 澳大利亚">Melbourne · AU</option>
+            <option value="paris" data-z="巴黎 · 法国">Paris · FR</option>
+            <option value="delhi" data-z="德里 · 印度">Delhi · IN</option>
+            <option value="custom" disabled data-z="自定义">Custom</option>
+          </select>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="board">
+          <div class="row tools">
+            <div id="status" role="status"></div>
+            <div class="row">
+              <button id="json" disabled data-z="报告 ↓">JSON ↓</button
+              ><button id="svg" class="solid" disabled data-z="图纸 SVG ↓">SVG ↓</button>
+            </div>
+          </div>
+          <div id="result" hidden>
+            <div class="stage">
+              <div id="canvas" aria-hidden="true"></div>
+              <div class="legend">
+                <span data-z="＋ 针位">＋ Pin</span><span data-z="○ 每月首日">○ Month start</span
+                ><span data-z="● 选定日期">● Selected day</span
+                ><span data-z="▭ 墙向误差范围">▭ Bearing envelope</span>
+              </div>
+            </div>
+            <div class="scrub">
+              <div class="row">
+                <label for="day" id="date"></label
+                ><label
+                  ><span data-z="突出显示">Focus</span>
+                  <select id="hour"></select
+                ></label>
+              </div>
+              <input id="day" type="range" min="1" max="365" value="172" />
+              <div id="readout"></div>
+            </div>
+            <div class="stats">
+              <div><span data-z="容差内覆盖">Covered</span><b id="count"></b></div>
+              <div><span data-z="居中安装">Centered</span><b id="center"></b></div>
+              <div><span data-z="假设墙向精确设计">Ideal-angle design</span><b id="nominal"></b></div>
+            </div>
+            <div class="card">
+              <h2 id="position"></h2>
+              <p id="why"></p>
+              <p id="loss"></p>
+              <p id="clearance" class="caution" hidden></p>
+              <p id="unlabelled"></p>
+            </div>
+          </div>
+        </section>
+        <section class="card settings" id="settings">
+          <div class="row">
+            <h2 data-z="地点与墙向">Site &amp; wall</h2>
+            <button id="reset" data-z="重置">Reset</button>
+          </div>
+          <div class="fields" id="location"></div>
+          <p data-z="填写墙面朝外法线的方位角，从真北顺时针量。固定时差单位为分钟，全年不切换夏令时。">
+            Use the outward wall normal, clockwise from true north. Fixed offset in minutes, no daylight
+            saving.
+          </p>
+          <h2 data-z="板面与直针 · 毫米">Panel &amp; pin · mm</h2>
+          <div class="fields" id="panel"></div>
+          <h2 data-z="全年整点 · 含首尾">Daily hours · inclusive</h2>
+          <div class="fields" id="hours"></div>
+          <button id="solve" class="solid" data-z="计算针位">Find pin position</button>
+          <div id="error" hidden role="alert"></div>
+        </section>
+      </div>
+      <section class="card" id="guide">
+        <h2 data-z="从图纸到墙面">From template to wall</h2>
+        <ol>
+          <li data-z="选择无树影或屋檐遮挡的垂直墙面。图纸按面向墙面的视角绘制，顶边保持水平。">
+            Choose an unobstructed vertical wall. Face the panel with its top edge level.
+          </li>
+          <li data-z="以原尺寸打印 SVG，核对 50 毫米标尺。十字中心是针脚，让钝头直针垂直伸出指定长度。">
+            Print the SVG at actual size and check the 50 mm scale. At the crosshair, mount a blunt pin
+            perpendicular to the face, projecting by the specified depth.
+          </li>
+          <li
+            data-z="只观察针尖的影子。每条曲线表示同一固定时区整点在不同日期的预测位置。若当地采用夏令时，请自行换算。"
+          >
+            Read the shadow of the tip. Each curve traces one fixed-offset hour through the year. Convert
+            daylight saving separately.
+          </li>
+          <li
+            data-z="橙点和矩形只用于预览。图纸只印在全部容差范围内都能落入安全区的整点轨迹。矩形为外包范围，内部并非全部可达。"
+          >
+            Orange markers and boxes are preview aids. The print includes only hourly samples retained
+            across the entire bearing interval. Boxes enclose the possible shifts, including positions
+            that may never occur.
+          </li>
+        </ol>
+        <p
+          class="caution"
+          data-z="覆盖不保证读时精度。墙向误差会改变针影位置。未考虑折射、天气、遮挡、半影和安装偏差。曲线可能相交，请按日期和整点逐条检查。"
+        >
+          Coverage does not guarantee clock accuracy. A bearing error moves the shadow. Refraction,
+          weather, obstructions, penumbra and mounting errors are excluded. Curves may cross. Inspect
+          individual hours and dates.
+        </p>
+      </section>
+      <footer class="row">
+        <span data-z="本机计算。JSON 含地点坐标，分享前请检查。"
+          >Computed locally. JSON includes coordinates. Check before sharing.</span
+        ><span><a href="./NOTICE.md" data-z="方法与资料">Methods</a> · <a href="./LICENSE">MIT</a></span>
+      </footer>
+    </main>
+  </body>
+</html>

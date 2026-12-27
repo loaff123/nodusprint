@@ -1,0 +1,5 @@
+# Acceptance gates
+- Run an offline Melbourne design end to end. Export a dimensioned SVG with a scale check and a JSON report of individual shadows. Handle both hemispheres, tilted compass bearings on vertical walls, fixed civil offsets and leap days.
+- Compare geometric sun direction against independent astronomy software at >=1,000 instants, worst vector error <=0.05 degrees in the test set. Check projection separately. Account analytically for a continuous wall azimuth tolerance. Explicitly separate predicted coverage, accuracy and legibility.
+- Verify optimum and placement tie rule on >=200 small boards by exhaustive search. Compare center mounting and zero-tolerance optimization on >=100 common cases including failures. Keep counterexamples, seeds and limits. Exercise 1,200 by 800 mm and all 24 hours of a leap year in under 5 seconds and 384 MiB on one Linux CPU process.
+- Reject invalid input and corrupted results. Check SVG scale, extents, pin and hour data. Review code, license, privacy, clean rebuild, subpath, desktop and mobile, keyboard and touch, localization, console, accessibility scan and downloads. Verify deployment and recovery separately.
