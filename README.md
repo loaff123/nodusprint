@@ -1,5 +1,7 @@
 # Nodusprint
 
+[Try Nodusprint · 在线体验](https://loaff123.github.io/nodusprint/)
+
 A 48 mm pin on a 260 × 180 mm Melbourne wall dial fits 1,634 hourly shadow tips when mounted at the center. Move the pin 15 mm right and 80 mm up and the same panel fits 2,180. Both counts allow the wall to face anywhere from 11° to 19° east of true north.
 
 For a teacher or maker with a fixed panel, Nodusprint finds where to put the pin, draws a full-size SVG, and explains which dates and hours fall outside the design. It optimizes geometric coverage. The gain over a placement optimized for a perfectly measured wall is smaller, 18 samples here. [See the comparison and its limits](REPORT.md).
